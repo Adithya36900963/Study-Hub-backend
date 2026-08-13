@@ -97,26 +97,34 @@ public class PDFServiceImpl implements PDFServiceLayer {
 
     // Get List of PDF Model
     @Override
-    public List<PDFModel> getPDFModel(Long subjectId) {
+    @Override
+public List<PDFModel> getPDFModel(Long subjectId) {
 
-        PDFS pdfs = pdfssRepo.findBySubjectId(subjectId).getPdfs();
+    PDFSSubject pdfsSubject = pdfssRepo.findBySubjectId(subjectId);
 
-        if (pdfs == null)
-            return List.of();
-
-        List<PDFModel> pdfmodel = new ArrayList<>();
-
-        for (PDF p : pdfs.getPdfs()) {
-            pdfmodel.add(
-                    PDFModel.builder()
-                            .id(p.getId())
-                            .name(p.getName())
-                            .build()
-            );
-        }
-
-        return pdfmodel;
+    if (pdfsSubject == null) {
+        return List.of();
     }
+
+    PDFS pdfs = pdfsSubject.getPdfs();
+
+    if (pdfs == null || pdfs.getPdfs() == null) {
+        return List.of();
+    }
+
+    List<PDFModel> pdfmodel = new ArrayList<>();
+
+    for (PDF p : pdfs.getPdfs()) {
+        pdfmodel.add(
+                PDFModel.builder()
+                        .id(p.getId())
+                        .name(p.getName())
+                        .build()
+        );
+    }
+
+    return pdfmodel;
+}
 
     @Override
     public ResponseEntity<byte[]> downloadPDF(Long id) {
