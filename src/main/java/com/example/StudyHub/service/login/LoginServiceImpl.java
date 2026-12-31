@@ -43,6 +43,14 @@ public class LoginServiceImpl implements LoginService {
 
 
         String token = jwtUtil.generateToken(auth.getName());
+        // ResponseCookie cookie = ResponseCookie.from("jwt", token)
+        // .httpOnly(true)
+        // .secure(false)
+        // .sameSite("Lax")
+        // .path("/")
+        // .maxAge(Duration.ofHours(1))
+        // .build();
+
         ResponseCookie cookie = ResponseCookie.from("jwt", token)
         .httpOnly(true)
         .secure(true)
@@ -51,8 +59,10 @@ public class LoginServiceImpl implements LoginService {
         .maxAge(Duration.ofHours(1))
         .build();
 
-        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
-        
+        response.addHeader(
+                HttpHeaders.SET_COOKIE,
+                cookie.toString()
+        );
         User user=ur.findByName(userModel.getName());
         
         LoginResponse loginResponse = LoginResponse.builder()

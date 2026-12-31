@@ -49,11 +49,18 @@ public ResponseEntity<?> login(@RequestBody UserModel req,HttpServletResponse re
     @GetMapping("/logout")
     public ResponseEntity<?> logout(HttpServletResponse res)
     {
+        // Cookie cookie = new Cookie("jwt", null);
+        // cookie.setHttpOnly(true);
+        // cookie.setSecure(false);      
+        // cookie.setPath("/");          
+        // cookie.setMaxAge(0);   
+
         Cookie cookie = new Cookie("jwt", null);
         cookie.setHttpOnly(true);
-        cookie.setSecure(false);      
-        cookie.setPath("/");          
-        cookie.setMaxAge(0);   
+        cookie.setSecure(true);
+        cookie.setPath("/");
+        cookie.setMaxAge(0);
+        cookie.setAttribute("SameSite", "None");
 
         res.addCookie(cookie);
         return ResponseEntity.ok(Map.of("message", "Logout Successful"));
